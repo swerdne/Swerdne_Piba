@@ -1,0 +1,53 @@
+# Projeto do app do iPhone, no formato do XcodeGen (gera o TyBenson.xcodeproj).
+# No Mac:  brew install xcodegen  &&  cd ios  &&  xcodegen  &&  open TyBenson.xcodeproj
+# Passo a passo completo em ios/LEIAME.md.
+name: TyBenson
+options:
+  bundleIdPrefix: com.tybenson
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  TyBenson:
+    type: application
+    platform: iOS
+    sources:
+      - path: TyBenson
+    settings:
+      base:
+        # Mesmo id do app Android (com.tybenson.app). Na conta gratuita da
+        # Apple, se o Xcode disser que o id ja esta em uso, troque so aqui
+        # (ex.: com.seunome.tybenson).
+        PRODUCT_BUNDLE_IDENTIFIER: com.tybenson.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        # Preencha com o seu Team (Xcode > Signing & Capabilities) ou escolha la.
+        DEVELOPMENT_TEAM: ""
+    info:
+      path: TyBenson/Info.plist
+      properties:
+        CFBundleDisplayName: TyBenson
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        # Site que o app abre. Trocar o dominio = mudar so aqui.
+        TyBensonURL: https://pibaswerdne.me
+        UILaunchScreen:
+          UIColorName: FundoAbertura
+          UIImageName: LogoAbertura
+          UIImageRespectsSafeAreaInsets: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSLocationWhenInUseUsageDescription: "O TyBenson usa sua localização só na hora do check-in, pra confirmar que você chegou ao local do culto ou do ensaio."
+        NSMicrophoneUsageDescription: "O TyBenson usa o microfone só quando você grava um áudio nos materiais da escala."
+        NSCameraUsageDescription: "O TyBenson usa a câmera só quando você tira uma foto pra enviar (foto de perfil ou anexo)."

@@ -1,0 +1,34 @@
+# Confere se o app do iPhone (pasta ios/) compila, num Mac do GitHub, sem
+# assinar e sem publicar nada. Nao mexe no deploy do site (main_pibaswerdne.yml).
+name: App iPhone - compilar
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar o XcodeGen
+        run: brew install xcodegen
+      - name: Gerar o projeto do Xcode
+        working-directory: ios
+        run: xcodegen generate
+      - name: Compilar pro simulador (sem assinatura)
+        working-directory: ios
+        run: |
+          xcodebuild -project TyBenson.xcodeproj -scheme TyBenson \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          exit ${PIPESTATUS[0]}

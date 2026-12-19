@@ -1,0 +1,6 @@
+# Gerado pelo XcodeGen a partir do project.yml
+TyBenson.xcodeproj/
+TyBenson/Info.plist
+build/
+DerivedData/
+*.xcuserstate

@@ -550,7 +550,10 @@ if ("serviceWorker" in navigator) {
 (function () {
     var alvos = document.querySelectorAll("[data-instalar], [data-instalar-apk]");
     if (!alvos.length) return;
-    var instalado = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    // App do iPhone (pasta ios/, marca no User-Agent): ja e o app -- e a
+    // Apple recusa app que oferece instalar outro.
+    var instalado = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true
+        || /TyBensonApp-iOS/.test(navigator.userAgent);
     if (instalado) return;
 
     var ua = navigator.userAgent;
