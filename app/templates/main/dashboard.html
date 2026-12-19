@@ -584,7 +584,7 @@
                         {% else %}
                         <span class="text-xs {{ tema.text_secondary }} max-w-[9rem] text-right">Defina uma senha antes de desconectar.</span>
                         {% endif %}
-                        {% else %}
+                        {% elif not no_app_ios %}
                         <a href="{{ url_for('auth.google_login') }}"
                            class="border {{ tema.card_border }} hover:bg-black/5 {{ tema.text_primary }} text-xs font-semibold px-4 py-2 rounded-full transition shrink-0">
                             Conectar

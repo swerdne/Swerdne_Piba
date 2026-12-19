@@ -53,9 +53,11 @@
             <a href="{{ url_for('auth.login') }}" class="border {{ tema.card_border }} {{ tema.text_primary }} text-sm font-semibold px-5 py-2.5 rounded-full transition">
                 Já tenho conta -- Entrar
             </a>
+            {% if not no_app_ios %}
             <a href="{{ url_for('auth.google_login') }}" class="flex items-center justify-center gap-2 border {{ tema.card_border }} {{ tema.text_primary }} text-sm font-semibold px-5 py-2.5 rounded-full transition">
                 <i class="fa-brands fa-google"></i>Continuar com Google
             </a>
+            {% endif %}
         </div>
         {% endif %}
 

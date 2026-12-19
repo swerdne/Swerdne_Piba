@@ -65,3 +65,38 @@ def test_app_android_assetlinks_e_apk(client):
     assert "data-instalar-apk" in login and "/app/TyBenson.apk" in login
     # a chave de assinatura nunca vem pro projeto
     assert not list(STATIC.parent.rglob("*.keystore"))
+
+
+UA_APP_IOS = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 "
+              "(KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1 TyBensonApp-iOS/1.0")
+
+
+def test_app_do_iphone_esconde_login_google(client):
+    """App do iPhone (pasta ios/): o Google bloqueia login dentro de WebView e
+    a App Store exige "Entrar com a Apple" junto de login de terceiros -- no
+    app, so e-mail e senha, com a explicacao pra quem criou a conta pelo Google."""
+    normal = client.get("/auth/login").data.decode()
+    assert "/auth/google" in normal and "data-aviso-app-ios" not in normal
+
+    no_app = client.get("/auth/login", headers={"User-Agent": UA_APP_IOS}).data.decode()
+    assert "/auth/google" not in no_app and "data-aviso-app-ios" in no_app
+
+    cadastro = client.get("/auth/register", headers={"User-Agent": UA_APP_IOS}).data.decode()
+    assert "/auth/google" not in cadastro
+
+
+def test_botao_instalar_some_dentro_do_app_do_iphone():
+    main_js = (STATIC / "js" / "main.js").read_text(encoding="utf-8")
+    assert "/TyBensonApp-iOS/.test(navigator.userAgent)" in main_js
+
+
+def test_projeto_ios_usa_a_mesma_marca_do_servidor():
+    """O app manda a marca no User-Agent (WebView.swift) e o servidor procura
+    a mesma (app/app_ios.py) -- se uma mudar sem a outra, o Google volta a
+    aparecer dentro do app."""
+    from app.app_ios import MARCA_APP_IOS
+
+    raiz = STATIC.parent.parent / "ios"
+    swift = (raiz / "TyBenson" / "WebView.swift").read_text(encoding="utf-8")
+    assert f'"{MARCA_APP_IOS}/' in swift
+    assert "com.tybenson.app" in (raiz / "project.yml").read_text(encoding="utf-8")

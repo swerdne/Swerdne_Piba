@@ -206,8 +206,10 @@ def create_app(config_name="default"):
             from .tutoriais import dados_do_tutorial
             return dados_do_tutorial(chave_tutorial, current_user)
 
+        from .app_ios import eh_app_ios
+
         return {"tema": obter_tema(chave), "temas": THEMES, "avisos_nao_lidos": avisos_nao_lidos,
-                "dados_tutorial": dados_tutorial}
+                "dados_tutorial": dados_tutorial, "no_app_ios": eh_app_ios()}
 
     # Agendador de notificacoes automaticas (24h/16h antes do evento) -- unico
     # no projeto: cada tick tambem sincroniza os Turnos de Rodizio (materializa
